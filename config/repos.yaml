@@ -99,6 +99,25 @@ repos:
     pages:
       branch: gh-pages
 
+  # Created empty, in the basic ruleset and for maintainers only. It moves to the
+  # reviewed ruleset, with the checks it requires named here, once it has CI.
+  - name: backend
+    description: >-
+      The services on thaw.run. Holds the redirects behind updates.thaw.run,
+      the address the apps check for updates.
+    visibility: public
+    topics:
+      - thaw
+      - backend
+      - vercel
+    mergeStrategies:
+      - squash
+    deleteBranchOnMerge: true
+    autoInit: true
+    hasWiki: false
+    hasProjects: false
+    hasDiscussions: false
+
   - name: homebrew-tap
     description: Homebrew tap formulas for Thaw releases.
     visibility: public

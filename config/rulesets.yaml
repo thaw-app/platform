@@ -94,6 +94,7 @@ rulesets:
           - updates
           - punkto-updates
           - floe-updates
+          - backend
           - homebrew-tap
           - brand-assets
           - menubarspawner
