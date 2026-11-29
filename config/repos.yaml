@@ -74,7 +74,7 @@ repos:
     hasProjects: false
     hasDiscussions: false
     pages:
-      branch: gh-pages
+      branch: main
 
   - name: floe-updates
     description: >-
@@ -99,7 +99,7 @@ repos:
     hasProjects: false
     hasDiscussions: false
     pages:
-      branch: gh-pages
+      branch: main
 
   # Created empty, in the basic ruleset and for maintainers only. It moves to the
   # reviewed ruleset, with the checks it requires named here, once it has CI.
