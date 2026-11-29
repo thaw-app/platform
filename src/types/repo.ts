@@ -82,6 +82,14 @@ export type DependabotEcosystem = v.InferOutput<
 >;
 export type DependabotEntry = v.InferOutput<typeof DependabotEntrySchema>;
 
+// A branch other than the default one is created from the default branch.
+export const PagesSchema = v.strictObject({
+	branch: v.string(),
+	path: v.optional(v.picklist(["/", "/docs"]), "/"),
+});
+
+export type PagesConfig = v.InferOutput<typeof PagesSchema>;
+
 // Branch protection mirrors BranchProtectionArgs from Pulumi, so it needs no custom schema.
 // We only validate the fields users can set in YAML; Pulumi owns the rest.
 const BranchProtectionSchema = v.strictObject({
@@ -143,6 +151,7 @@ export const RepoConfigSchema = v.pipe(
 		requiredStatusChecks: v.optional(v.array(v.string())),
 		branchProtection: v.optional(v.record(v.string(), BranchProtectionSchema)),
 		environments: v.optional(v.array(EnvironmentConfigSchema)),
+		pages: v.optional(PagesSchema),
 	}),
 	v.rawCheck(({ dataset, addIssue }) => {
 		if (!dataset.typed) return;

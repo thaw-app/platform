@@ -245,6 +245,21 @@
 							"required": ["name"],
 							"additionalProperties": false
 						}
+					},
+					"pages": {
+						"type": "object",
+						"properties": {
+							"branch": {
+								"type": "string"
+							},
+							"path": {
+								"enum": ["/", "/docs"],
+								"type": "string",
+								"default": "/"
+							}
+						},
+						"required": ["branch"],
+						"additionalProperties": false
 					}
 				},
 				"required": ["name", "description"],

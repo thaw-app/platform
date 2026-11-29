@@ -51,6 +51,54 @@ repos:
     hasProjects: false
     hasDiscussions: false
 
+  - name: punkto-updates
+    description: >-
+      Sparkle appcast and signed update metadata for Punkto (GitHub Pages).
+      Stable public feed for in-app updates; written by release automation only.
+    visibility: public
+    homepage: https://thaw-app.github.io/punkto-updates/
+    topics:
+      - punkto
+      - macos
+      - sparkle
+      - appcast
+      - github-pages
+      - updates
+    mergeStrategies:
+      - squash
+    deleteBranchOnMerge: true
+    autoInit: true
+    hasIssues: false
+    hasWiki: false
+    hasProjects: false
+    hasDiscussions: false
+    pages:
+      branch: gh-pages
+
+  - name: floe-updates
+    description: >-
+      Sparkle appcast and signed update metadata for Floe (GitHub Pages).
+      Stable public feed for in-app updates; written by release automation only.
+    visibility: public
+    homepage: https://thaw-app.github.io/floe-updates/
+    topics:
+      - floe
+      - macos
+      - sparkle
+      - appcast
+      - github-pages
+      - updates
+    mergeStrategies:
+      - squash
+    deleteBranchOnMerge: true
+    autoInit: true
+    hasIssues: false
+    hasWiki: false
+    hasProjects: false
+    hasDiscussions: false
+    pages:
+      branch: gh-pages
+
   - name: homebrew-tap
     description: Homebrew tap formulas for Thaw releases.
     visibility: public
