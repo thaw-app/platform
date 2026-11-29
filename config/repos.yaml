@@ -57,6 +57,7 @@ repos:
       Stable public feed for in-app updates; written by release automation only.
     visibility: public
     homepage: https://thaw-app.github.io/punkto-updates/
+    bare: true
     topics:
       - punkto
       - macos
@@ -81,6 +82,7 @@ repos:
       Stable public feed for in-app updates; written by release automation only.
     visibility: public
     homepage: https://thaw-app.github.io/floe-updates/
+    bare: true
     topics:
       - floe
       - macos
@@ -101,11 +103,15 @@ repos:
 
   # Created empty, in the basic ruleset and for maintainers only. It moves to the
   # reviewed ruleset, with the checks it requires named here, once it has CI.
+  # Bare for no org labels; it keeps the CODEOWNERS the reviewed ruleset needs.
   - name: backend
     description: >-
       The services on thaw.run. Holds the redirects behind updates.thaw.run,
       the address the apps check for updates.
     visibility: public
+    bare: true
+    codeowners: |
+      * @thaw-app/maintainers
     topics:
       - thaw
       - backend
