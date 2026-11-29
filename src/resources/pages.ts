@@ -10,7 +10,7 @@ export function createPages(
 	defaultBranch: string,
 	pages: PagesConfig,
 	opts?: ResourceOptions,
-): github.RepositoryPages {
+): void {
 	const { branch, path } = pages;
 	const source =
 		branch === defaultBranch
@@ -21,7 +21,11 @@ export function createPages(
 					mergeOptions(opts, { dependsOn: [repo], retainOnDelete: true }),
 				);
 
-	return new github.RepositoryPages(
+	// GitHub serves a new gh-pages branch from / by itself, and answers 409 to
+	// a second request to turn Pages on.
+	if (source !== repo && branch === "gh-pages" && path === "/") return;
+
+	new github.RepositoryPages(
 		`${resourcePrefix}-pages`,
 		{ repository: repo.name, buildType: "legacy", source: { branch, path } },
 		mergeOptions(opts, { dependsOn: [source] }),
