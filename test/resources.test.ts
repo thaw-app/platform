@@ -437,18 +437,31 @@ describe("OrgRepository", () => {
 	it("creates the Pages branch from the default branch and serves it", async () => {
 		provisionOrgRepository(
 			"r",
-			resolvedRepo({ pages: { branch: "gh-pages", path: "/" } }),
+			resolvedRepo({ pages: { branch: "site", path: "/docs" } }),
 		);
 		await settle();
 
 		const branch = first(findByType("github:index/branch:Branch"));
-		expect(branch.inputs.branch).toBe("gh-pages");
+		expect(branch.inputs.branch).toBe("site");
 		expect(branch.inputs.sourceBranch).toBe("main");
 		const pages = first(
 			findByType("github:index/repositoryPages:RepositoryPages"),
 		);
 		expect(pages.inputs.buildType).toBe("legacy");
-		expect(pages.inputs.source).toEqual({ branch: "gh-pages", path: "/" });
+		expect(pages.inputs.source).toEqual({ branch: "site", path: "/docs" });
+	});
+
+	it("leaves a new gh-pages branch for GitHub to serve", async () => {
+		provisionOrgRepository(
+			"r",
+			resolvedRepo({ pages: { branch: "gh-pages", path: "/" } }),
+		);
+		await settle();
+
+		expect(findByType("github:index/branch:Branch")).toHaveLength(1);
+		expect(
+			findByType("github:index/repositoryPages:RepositoryPages"),
+		).toHaveLength(0);
 	});
 
 	it("serves Pages from the default branch without creating one", async () => {
