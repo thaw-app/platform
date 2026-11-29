@@ -17,9 +17,23 @@ repoAccess:
     - team: contributors
       permission: push
 
-  # Maintainers only: the feed must stay writable by CI and admins, not by
+  # Maintainers only: the feeds must stay writable by CI and admins, not by
   # day-to-day pushes.
   updates:
+    - team: maintainers
+      permission: admin
+
+  punkto-updates:
+    - team: maintainers
+      permission: admin
+
+  floe-updates:
+    - team: maintainers
+      permission: admin
+
+  # Maintainers only: a merge here deploys, and decides where every app's
+  # updates come from.
+  backend:
     - team: maintainers
       permission: admin
 

@@ -86,7 +86,7 @@ Source: [`docs/architecture.mmd`](docs/architecture.mmd). Edit the `.mmd` file a
 
 1. **Load and validate.** [`src/setup/loader.ts`](src/setup/loader.ts) parses each YAML file against a [valibot](https://valibot.dev/) schema in [`src/types/`](src/types/), merges member records from [`config/members.yaml`](config/members.yaml) into team definitions ([`src/setup/members.ts`](src/setup/members.ts)), then runs cross-reference checks ([`src/setup/validate.ts`](src/setup/validate.ts)): unknown team/repo references, branch patterns claimed by multiple rulesets, and labels defined in multiple groups.
 2. **Resolve.** [`src/setup/resolve.ts`](src/setup/resolve.ts) fills each repo from org-wide `defaults` in [`config/org.yaml`](config/org.yaml) and translates config into Pulumi inputs.
-3. **Provision.** [`src/org.ts`](src/org.ts) creates teams (when `enableTeams` is on), org rulesets (when `enableRulesets` is on), and one `OrgRepository` component ([`src/resources/repo.ts`](src/resources/repo.ts)) per entry in `repos.yaml`. Each component owns that repo's team access, repository rulesets (when org rulesets are off), optional branch-protection overrides, deployment environments, labels, synced `.github/CODEOWNERS`, and a synced `.github/dependabot.yml` for repos that ask for one.
+3. **Provision.** [`src/org.ts`](src/org.ts) creates teams (when `enableTeams` is on), org rulesets (when `enableRulesets` is on), and one `OrgRepository` component ([`src/resources/repo.ts`](src/resources/repo.ts)) per entry in `repos.yaml`. Each component owns that repo's team access, repository rulesets (when org rulesets are off), optional branch-protection overrides, deployment environments, labels, synced `.github/CODEOWNERS`, a synced `.github/dependabot.yml` for repos that ask for one, and a GitHub Pages site for repos that set `pages`.
 
 Schemas use `strictObject`, so an unknown or misspelled YAML key fails the run instead of being silently ignored.
 
@@ -212,6 +212,8 @@ Set `autoInit: true` when Pulumi should create an empty GitHub repo (GitHub seed
 **Add a label.** Add it under any group in `config/labels.yaml`. Label names must be unique across groups.
 
 **Give a repo a Dependabot config.** List its ecosystems under `dependabot` in `config/repos.yaml`. The schedule, labels and assignees come from `defaults.dependabot` in `config/org.yaml`, so every synced file behaves the same way: all of a repo's ecosystems are in one group, and a week's version updates, major bumps included, arrive as one pull request. An ecosystem named alone is checked at the repo's root; one that keeps manifests elsewhere is written as `ecosystem` with its `directories`. The file is committed to the default branch. On a repo in the reviewed ruleset tier, where that commit would be refused, it is put on a branch named `platform/dependabot-<hash>` and offered as a pull request, which someone merges. Once the default branch holds the same content, no pull request is opened.
+
+**Serve a repo with GitHub Pages.** Set `pages` on it in `config/repos.yaml` with the `branch` to publish and, optionally, a `path` of `/` (the default) or `/docs`. GitHub refuses a source branch that does not exist, so Pulumi creates a branch other than the default one from the default branch. It keeps that branch when `pages` is removed, since the branch holds what the site published. The update feeds (`punkto-updates`, `floe-updates`) publish their `appcast.xml` on `gh-pages` this way. `updates` predates the option and had its Pages set up by hand.
 
 ## Scripts
 

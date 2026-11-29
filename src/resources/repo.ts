@@ -10,6 +10,7 @@ import { createBranchProtection } from "./branch";
 import { createEnvironments } from "./environments";
 import { createCodeowners, createDependabot } from "./files";
 import { createLabels } from "./labels";
+import { createPages } from "./pages";
 import { createRepositoryRulesets } from "./rulesets";
 
 type ActiveRepoContext = {
@@ -25,6 +26,7 @@ type ActiveRepoContext = {
 	codeownersContent: string;
 	dependabotContent: string;
 	dependabotByPullRequest: boolean;
+	pages: ResolvedRepoConfig["pages"];
 	teamResources: TeamResourceMap;
 	// Org-wide settings this repo's own settings can only narrow.
 	orgSettings: Resource[];
@@ -193,6 +195,12 @@ function provisionActiveRepoResources(
 			dependsOn: [ctx.repo],
 		},
 	);
+
+	if (ctx.pages) {
+		createPages(ctx.resourcePrefix, ctx.repo, ctx.defaultBranch, ctx.pages, {
+			parent,
+		});
+	}
 }
 
 export default class OrgRepository extends ComponentResource {
@@ -232,6 +240,7 @@ export default class OrgRepository extends ComponentResource {
 			codeownersContent,
 			dependabotContent,
 			dependabotByPullRequest,
+			pages,
 		} = config;
 
 		const allowSquashMerge = mergeStrategies.includes("squash");
@@ -288,6 +297,7 @@ export default class OrgRepository extends ComponentResource {
 				codeownersContent,
 				dependabotContent,
 				dependabotByPullRequest,
+				pages,
 				teamResources,
 				orgSettings,
 			});

@@ -92,6 +92,9 @@ rulesets:
         includes:
           - website
           - updates
+          - punkto-updates
+          - floe-updates
+          - backend
           - homebrew-tap
           - brand-assets
           - menubarspawner

@@ -433,6 +433,36 @@ describe("OrgRepository", () => {
 		expect(file.inputs.overwriteOnCreate).toBe(true);
 		expect(file.inputs.autocreateBranch).toBeUndefined();
 	});
+
+	it("creates the Pages branch from the default branch and serves it", async () => {
+		provisionOrgRepository(
+			"r",
+			resolvedRepo({ pages: { branch: "gh-pages", path: "/" } }),
+		);
+		await settle();
+
+		const branch = first(findByType("github:index/branch:Branch"));
+		expect(branch.inputs.branch).toBe("gh-pages");
+		expect(branch.inputs.sourceBranch).toBe("main");
+		const pages = first(
+			findByType("github:index/repositoryPages:RepositoryPages"),
+		);
+		expect(pages.inputs.buildType).toBe("legacy");
+		expect(pages.inputs.source).toEqual({ branch: "gh-pages", path: "/" });
+	});
+
+	it("serves Pages from the default branch without creating one", async () => {
+		provisionOrgRepository(
+			"r",
+			resolvedRepo({ pages: { branch: "main", path: "/docs" } }),
+		);
+		await settle();
+
+		expect(findByType("github:index/branch:Branch")).toHaveLength(0);
+		expect(
+			findByType("github:index/repositoryPages:RepositoryPages"),
+		).toHaveLength(1);
+	});
 });
 
 describe("createRepositoryRulesets", () => {

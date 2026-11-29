@@ -200,6 +200,18 @@ describe("duplicate detection", () => {
 		}
 	});
 
+	it("serves Pages from the branch root unless a path is given", () => {
+		const r = v.safeParse(RepoConfigSchema, {
+			name: "r",
+			description: "d",
+			pages: { branch: "gh-pages" },
+		});
+		expect(r.success && r.output.pages).toEqual({
+			branch: "gh-pages",
+			path: "/",
+		});
+	});
+
 	it("rejects duplicate environment names within a repo", () => {
 		const r = v.safeParse(RepoConfigSchema, {
 			name: "r",
