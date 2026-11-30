@@ -11,7 +11,7 @@
 		"prepare": "husky"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
+		"@biomejs/biome": "2.6.9",
 		"@commitlint/cli": "^21.2.4",
 		"@commitlint/config-conventional": "^21.2.4",
 		"@types/bun": "^1.4.5",
@@ -21,7 +21,7 @@
 	},
 	"dependencies": {
 		"@pulumi/github": "^6.15.1",
-		"@pulumi/pulumi": "^3.277.0",
+		"@pulumi/pulumi": "^3.278.0",
 		"es-toolkit": "^1.53.2",
 		"valibot": "^1.5.0"
 	}
