@@ -255,6 +255,20 @@ repos:
     description: The open source launcher for macOS
     visibility: public
     homepage: https://www.getthaw.app/floe
+    topics:
+      - macos
+      - macos-app
+      - launcher
+      - app-launcher
+      - productivity
+      - raycast
+      - raycast-extensions
+      - clipboard-manager
+      - snippets
+      - swift
+      - swiftui
+      - typescript
+      - bun
     mergeStrategies:
       - squash
     deleteBranchOnMerge: true
