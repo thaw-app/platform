@@ -54,7 +54,7 @@ jobs:
           fi
 
       - name: Run Pulumi ${{ inputs.command }}
-        uses: pulumi/actions@96c7761824268174e0d2a4e8c7d75671eebd24a7 # v7.1.0
+        uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
         env:
           # Override the job's default GITHUB_TOKEN: Actions' integration token
           # cannot read or manage org teams, labels, or cross-repo resources.
