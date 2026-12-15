@@ -21,8 +21,8 @@
 	},
 	"dependencies": {
 		"@pulumi/github": "^6.15.1",
-		"@pulumi/pulumi": "^3.279.0",
-		"es-toolkit": "^1.53.2",
+		"@pulumi/pulumi": "^3.280.0",
+		"es-toolkit": "^1.54.0",
 		"valibot": "^1.6.0"
 	}
 }
